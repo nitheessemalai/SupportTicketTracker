@@ -1,0 +1,82 @@
+﻿@{
+    ViewData["Title"] = "Ticket Management";
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>Ticket Management</h2>
+
+        <a asp-action="Create" class="btn btn-primary">
+            + Create Ticket
+        </a>
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Success"]
+        </div>
+    }
+
+    <div class="row mb-3">
+
+        <div class="col-md-6 mb-2">
+            <label for="search" class="form-label">
+                Search by title
+            </label>
+
+            <input type="text"
+                   id="search"
+                   class="form-control"
+                   placeholder="Enter ticket title..." />
+        </div>
+
+        <div class="col-md-6 mb-2">
+            <label for="statusFilter" class="form-label">
+                Filter by status
+            </label>
+
+            <select id="statusFilter" class="form-select">
+                <option value="">All statuses</option>
+                <option value="Open">Open</option>
+                <option value="InProgress">In Progress</option>
+                <option value="Closed">Closed</option>
+            </select>
+        </div>
+
+    </div>
+
+    <div id="loading" class="alert alert-info" hidden>
+        Loading tickets...
+    </div>
+
+    <div id="error" class="alert alert-danger" hidden>
+    </div>
+
+    <div id="empty" class="alert alert-secondary" hidden>
+        No tickets found.
+    </div>
+
+    <div class="table-responsive">
+
+        <table class="table table-bordered table-hover">
+
+            <thead class="table-dark">
+                <tr>
+                    <th>Title</th>
+                    <th>Priority</th>
+                    <th>Status</th>
+                    <th>Created Date</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody id="ticketTable">
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>

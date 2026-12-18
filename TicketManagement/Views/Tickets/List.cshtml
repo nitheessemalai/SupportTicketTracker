@@ -1,0 +1,170 @@
+﻿@model List<TicketManagement.ViewModels.TicketListViewModel>
+
+@{
+    ViewData["Title"] = "Ticket Management";
+}
+
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between mb-4">
+
+        <h2>Ticket Management</h2>
+
+        <a asp-action="Create"
+           class="btn btn-primary">
+            + Create Ticket
+        </a>
+
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Success"]
+        </div>
+    }
+
+    <form asp-action="List" method="get">
+
+        <div class="row mb-3">
+
+            <div class="col-md-6">
+
+                <label>Search by title</label>
+
+                <input type="text"
+                       name="search"
+                       value="@ViewBag.Search"
+                       class="form-control"
+                       placeholder="Enter ticket title..." />
+
+            </div>
+
+            <div class="col-md-4">
+
+                <label>Filter by status</label>
+
+                <select name="status"
+                        class="form-select">
+
+                    <option value="">All Status</option>
+
+                    @foreach (var item in
+                        Enum.GetValues<TicketManagement.Models.TicketStatus>())
+                    {
+                        <option value="@item"
+                                selected="@(ViewBag.Status?.ToString() == item.ToString())">
+                            @(item == TicketManagement.Models.TicketStatus.InProgress
+                                ? "In Progress"
+                                : item.ToString())
+                        </option>
+                    }
+
+                </select>
+
+            </div>
+
+            <div class="col-md-2 d-flex align-items-end">
+
+                <button type="submit"
+                        class="btn btn-dark w-100">
+                    Search
+                </button>
+
+            </div>
+
+        </div>
+
+    </form>
+
+    <div class="table-responsive">
+
+        <table class="table table-bordered table-hover">
+
+            <thead class="table-dark">
+
+                <tr>
+                    <th>Title</th>
+                    <th>Priority</th>
+                    <th>Status</th>
+                    <th>Created Date</th>
+                    <th>Actions</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                @if (Model != null && Model.Any())
+                {
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+
+                            <td>@item.Title</td>
+
+                            <td>
+                                @item.Priority
+                            </td>
+
+                            <td>
+                                @if (item.Status == TicketManagement.Models.TicketStatus.Open)
+                                {
+                                    <span class="badge bg-success">
+                                        Open
+                                    </span>
+                                }
+                                else if (item.Status == TicketManagement.Models.TicketStatus.InProgress)
+                                {
+                                    <span class="badge bg-warning text-dark">
+                                        In Progress
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">
+                                        Closed
+                                    </span>
+                                }
+                            </td>
+
+                            <td>
+                                @item.CreatedDate.ToString("dd-MM-yyyy")
+                            </td>
+
+                            <td>
+
+                                <a asp-action="Details"
+                                   asp-route-id="@item.Id"
+                                   class="btn btn-info btn-sm">
+                                    Details
+                                </a>
+
+                                <a asp-action="Delete"
+                                   asp-route-id="@item.Id"
+                                   class="btn btn-danger btn-sm">
+                                    Delete
+                                </a>
+
+                            </td>
+
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="5"
+                            class="text-center">
+                            No tickets found.
+                        </td>
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
